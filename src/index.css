@@ -1,0 +1,195 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --accent-primary: #059669;
+  --accent-primary-hover: #047857;
+  --accent-soft: rgba(5, 150, 105, 0.1);
+  --accent-border: rgba(5, 150, 105, 0.25);
+  --font-display: 'Outfit', sans-serif;
+  --font-body: 'Plus Jakarta Sans', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+[data-accent="emerald"] {
+  --accent-primary: #059669;
+  --accent-primary-hover: #047857;
+  --accent-soft: rgba(5, 150, 105, 0.1);
+  --accent-border: rgba(5, 150, 105, 0.28);
+}
+
+[data-accent="cobalt"] {
+  --accent-primary: #2563eb;
+  --accent-primary-hover: #1d4ed8;
+  --accent-soft: rgba(37, 99, 235, 0.1);
+  --accent-border: rgba(37, 99, 235, 0.28);
+}
+
+[data-accent="crimson"] {
+  --accent-primary: #dc2626;
+  --accent-primary-hover: #b91c1c;
+  --accent-soft: rgba(220, 38, 38, 0.1);
+  --accent-border: rgba(220, 38, 38, 0.28);
+}
+
+[data-accent="amber"] {
+  --accent-primary: #d97706;
+  --accent-primary-hover: #b45309;
+  --accent-soft: rgba(217, 119, 6, 0.12);
+  --accent-border: rgba(217, 119, 6, 0.3);
+}
+
+[data-accent="indigo"] {
+  --accent-primary: #4f46e5;
+  --accent-primary-hover: #4338ca;
+  --accent-soft: rgba(79, 70, 229, 0.1);
+  --accent-border: rgba(79, 70, 229, 0.28);
+}
+
+[data-accent="titanium"] {
+  --accent-primary: #0f172a;
+  --accent-primary-hover: #1e293b;
+  --accent-soft: rgba(15, 23, 42, 0.08);
+  --accent-border: rgba(15, 23, 42, 0.25);
+}
+
+.dark [data-accent="titanium"] {
+  --accent-primary: #e2e8f0;
+  --accent-primary-hover: #cbd5e1;
+  --accent-soft: rgba(226, 232, 240, 0.12);
+  --accent-border: rgba(226, 232, 240, 0.3);
+}
+
+[data-font="outfit"] {
+  --font-display: 'Outfit', sans-serif;
+  --font-body: 'Plus Jakarta Sans', sans-serif;
+}
+
+[data-font="barlow"] {
+  --font-display: 'Barlow Condensed', sans-serif;
+  --font-body: 'DM Sans', sans-serif;
+}
+
+[data-font="archivo"] {
+  --font-display: 'Archivo', sans-serif;
+  --font-body: 'Public Sans', sans-serif;
+}
+
+[data-font="manrope"] {
+  --font-display: 'Manrope', sans-serif;
+  --font-body: 'DM Sans', sans-serif;
+}
+
+body {
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.accent-bg {
+  background-color: var(--accent-primary);
+}
+
+.accent-bg:hover {
+  background-color: var(--accent-primary-hover);
+}
+
+.accent-text {
+  color: var(--accent-primary);
+}
+
+.accent-soft-bg {
+  background-color: var(--accent-soft);
+}
+
+.accent-border {
+  border-color: var(--accent-border);
+}
+
+.gold-brand {
+  background: linear-gradient(135deg, #b8860b 0%, #f5d061 45%, #d4af37 75%, #9a6e04 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-shadow: 0 1px 12px rgba(212, 175, 55, 0.25);
+}
+
+/* A4 Paper Sheet Preview */
+.a4-sheet {
+  width: 210mm;
+  min-height: 297mm;
+  padding: 12mm 14mm;
+  background: #ffffff;
+  color: #0f172a;
+  box-shadow: 0 8px 30px rgba(15, 23, 42, 0.12);
+  margin: 0 auto;
+}
+
+.a4-sheet-single {
+  width: 210mm;
+  height: 297mm;
+  max-height: 297mm;
+  overflow: hidden;
+  padding: 10mm 12mm;
+  background: #ffffff;
+  color: #0f172a;
+  box-shadow: 0 8px 30px rgba(15, 23, 42, 0.12);
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+/* Print Rules for Exact A4 Output */
+@page {
+  size: A4 portrait;
+  margin: 10mm;
+}
+
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only-reset {
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    box-shadow: none !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  .a4-sheet,
+  .a4-sheet-single {
+    width: 100% !important;
+    min-height: auto !important;
+    max-height: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  .a4-sheet-single {
+    page-break-after: avoid;
+    break-inside: avoid;
+  }
+}

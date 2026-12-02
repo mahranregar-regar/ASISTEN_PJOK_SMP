@@ -1,0 +1,9 @@
+{
+  "appId": "id.sch.asistenpjoksmp",
+  "appName": "ASISTEN PJOK SMP",
+  "webDir": "dist",
+  "bundledWebRuntime": false,
+  "android": {
+    "allowMixedContent": true
+  }
+}
